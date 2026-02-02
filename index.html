@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第三课</title>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", Arial, sans-serif;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 标题样式 */
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* 每一组内容的样式 */
+        .sentence-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 6px;
+        }
+
+        /* 每行文本+图标容器样式 */
+        .text-row {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        /* 播放语音按钮样式 */
+        .play-icon {
+            font-size: 16px;
+            color: #ff6b00; /* 橙色区分播放按钮 */
+            cursor: pointer;
+            margin-right: 8px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+            flex-shrink: 0; /* 防止图标被压缩 */
+        }
+
+        .play-icon:hover {
+            color: #e05a00;
+        }
+
+        /* 播放中样式 */
+        .play-icon.playing {
+            color: #ff0000;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 图标按钮样式 */
+        .toggle-icon {
+            font-size: 16px;
+            color: #007bff;
+            cursor: pointer;
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+            flex-shrink: 0; /* 防止图标被压缩 */
+        }
+
+        .toggle-icon:hover {
+            color: #0056b3;
+        }
+
+        /* 隐藏状态的图标样式 */
+        .toggle-icon.hidden {
+            color: #dc3545;
+        }
+
+        .toggle-icon.hidden:hover {
+            color: #c82333;
+        }
+
+        /* 各行文本的样式 */
+        .text-content {
+            flex: 1;
+        }
+
+        .chinese {
+            font-size: 18px;
+            color: #212529;
+        }
+
+        .pinyin {
+            font-size: 16px;
+            color: #6c757d;
+        }
+
+        .french {
+            font-size: 16px;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>第三课</h1>
+        
+        <!-- 句子1：李：安娜，你最近有什么计划吗？ -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李：安娜，你最近有什么计划吗？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ：ā nà，nǐ zuì jìn yǒu shén me jì huà ma？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Li: Anna, as-tu des plans récemment?</div>
+            </div>
+        </div>
+
+        <!-- 句子2：安：我想每天学一小时中文，还想每周多做点儿运动。你呢？ -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">安：我想每天学一小时中文，还想每周多做点儿运动。你呢？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">ān：wǒ xiǎng měi tiān xué yì xiǎo shí zhōng wén，hái xiǎng měi zhōu duō zuò diǎn er yùn dòng。nǐ ne？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Anna: Je veux apprendre le chinois une heure par jour, et aussi faire plus de sport chaque semaine. Et toi?</div>
+            </div>
+        </div>
+
+        <!-- 句子3：李：我打算周末去爬山，还想学做菜。中文难吗？ -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李：我打算周末去爬山，还想学做菜。中文难吗？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ：wǒ dǎ suàn zhōu mò qù pá shān，hái xiǎng xué zuò cài。zhōng wén nán ma？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Li: Je prévois de faire de l'escalade le week-end, et je veux aussi apprendre à cuisiner. Le chinois est-il difficile?</div>
+            </div>
+        </div>
+
+        <!-- 句子4：安：挺难的，听说读写都很难。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">安：挺难的，听说读写都很难。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">ān：tǐng nán de，tīng shuō dú xiě dōu hěn nán。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Anna: C'est assez difficile, l'écoute, la parole, la lecture et l'écriture sont tous difficiles.</div>
+            </div>
+        </div>
+
+        <!-- 句子5：李：别担心，我可以帮你。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李：别担心，我可以帮你。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ：bié dān xīn，wǒ kě yǐ bāng nǐ。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Li: Ne t'inquiète pas, je peux t'aider.</div>
+            </div>
+        </div>
+
+        <!-- 句子6：安：太好了，那你教我中文，我教你做菜吧！大家都说我的菜做得很好吃。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">安：太好了，那你教我中文，我教你做菜吧！大家都说我的菜做得很好吃。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">ān：tài hǎo le，nà nǐ jiāo wǒ zhōng wén，wǒ jiāo nǐ zuò cài ba！dà jiā dōu shuō wǒ de cài zuò de hěn hǎo chī。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Anna: C'est génial! Alors tu m'apprends le chinois, et je t'apprends à cuisiner! Tout le monde dit que mes plats sont très délicieux.</div>
+            </div>
+        </div>
+
+        <!-- 句子7：李：这是个好主意！我们每周三中午一起做饭，下午一起学习，你看怎么样？ -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李：这是个好主意！我们每周三中午一起做饭，下午一起学习，你看怎么样？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ：zhè shì gè hǎo zhǔ yì！wǒ men měi zhōu sān zhōng wǔ yì qǐ zuò fàn，xià wǔ yì qǐ xué xí，nǐ kàn zěn me yàng？</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Li: C'est une bonne idée! Nous cuisinons ensemble le mercredi midi chaque semaine, et étudions ensemble l'après-midi, qu'en penses-tu?</div>
+            </div>
+        </div>
+
+        <!-- 句子8：安：非常好！对了，你周末去哪儿爬山？几点去？怎么去？和谁一起去？能带上我吗？我想多运动运动。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">安：非常好！对了，你周末去哪儿爬山？几点去？怎么去？和谁一起去？能带上我吗？我想多运动运动。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">ān：fēi cháng hǎo！duì le，nǐ zhōu mò qù nǎ er pá shān？jǐ diǎn qù？zěn me qù？hé shuí yì qǐ qù？néng dài shàng wǒ ma？wǒ xiǎng duō yùn dòng yùn dòng。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Anna: Très bien! Au fait, où vas-tu faire de l'escalade le week-end? À quelle heure? Comment y vas-tu? Avec qui vas-tu? Peux-tu me prendre avec toi? Je veux faire plus de sport.</div>
+            </div>
+        </div>
+
+        <!-- 句子9：李：哈哈！没问题，星期六早上5点出发坐火车去安徽黄山。去的人都是我们的同事，他们一定很高兴看见你。 -->
+        <div class="sentence-group">
+            <div class="text-row">
+                <i class="fa fa-play-circle-o play-icon" onclick="playVoice(this)"></i>
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content chinese">李：哈哈！没问题，星期六早上5点出发坐火车去安徽黄山。去的人都是我们的同事，他们一定很高兴看见你。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content pinyin">lǐ：hā hā！méi wèn tí，xīng qī liù zǎo shang 5 diǎn chū fā zuò huǒ chē qù ān huī huáng shān。qù de rén dōu shì wǒ men de tóng shì，tā men yí dìng hěn gāo xìng kàn jiàn nǐ。</div>
+            </div>
+            <div class="text-row">
+                <i class="fa fa-eye-slash toggle-icon" onclick="toggleRow(this)"></i>
+                <div class="text-content french">Li: Hahaha! Pas de problème, nous partons à 5 heures du matin samedi en train pour le Mont Huangshan en province d'Anhui. Ceux qui y vont sont tous nos collègues, ils seront certainement très heureux de te voir.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局语音合成对象
+        const synth = window.speechSynthesis;
+        // 记录当前播放的图标，用于恢复样式
+        let currentPlayingIcon = null;
+
+        // 播放语音函数
+        function playVoice(icon) {
+            // 停止之前的播放（如果有）
+            if (synth.speaking) {
+                synth.cancel();
+                // 恢复之前播放图标的样式
+                if (currentPlayingIcon) {
+                    currentPlayingIcon.className = "fa fa-play-circle-o play-icon";
+                    currentPlayingIcon = null;
+                }
+            }
+
+            // 获取要播放的中文文本
+            const textContent = icon.nextElementSibling.nextElementSibling;
+            const text = textContent.textContent.trim();
+            
+            if (!text) return;
+
+            // 创建语音实例
+            const utterance = new SpeechSynthesisUtterance(text);
+            // 设置语音参数：中文标准发音、语速放慢为0.7（更自然清晰）
+            utterance.lang = 'zh-CN'; // 中文普通话标准发音
+            utterance.rate = 0.7; // 语速调慢（适配对外汉语教学，0.1最慢，1正常）
+            utterance.volume = 1; // 音量满格
+            utterance.pitch = 1; // 音调正常，保证发音自然
+
+            // 播放开始：修改图标样式
+            icon.className = "fa fa-play-circle-o play-icon playing";
+            currentPlayingIcon = icon;
+
+            // 播放结束：恢复图标样式
+            utterance.onend = function() {
+                icon.className = "fa fa-play-circle-o play-icon";
+                currentPlayingIcon = null;
+            };
+
+            // 播放出错：恢复图标样式
+            utterance.onerror = function() {
+                icon.className = "fa fa-play-circle-o play-icon";
+                currentPlayingIcon = null;
+                alert("语音播放失败，请检查浏览器设置！");
+            };
+
+            // 开始播放
+            synth.speak(utterance);
+        }
+
+        // 控制单行文本显示/隐藏的核心函数
+        function toggleRow(icon) {
+            // 获取当前图标对应的文本内容区域
+            const textContent = icon.nextElementSibling;
+            
+            // 判断当前文本是否显示
+            if (textContent.style.display === "none") {
+                // 显示文本，切换为闭眼图标
+                textContent.style.display = "block";
+                icon.className = "fa fa-eye-slash toggle-icon";
+            } else {
+                // 隐藏文本，切换为睁眼图标，并添加隐藏样式
+                textContent.style.display = "none";
+                icon.className = "fa fa-eye toggle-icon hidden";
+            }
+        }
+    </script>
+</body>
+</html>
